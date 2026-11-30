@@ -30,8 +30,11 @@
 
 <!-- ch -->
                              {{-- Page-level date validation errors (simple messages only) --}}
-                                @if ($errors->has('visit_date') || $errors->has('resolved_date') || $errors->has('closed_date') || $errors->has('reopen_date') || $errors->has('root_cause'))
+                                @if ($errors->has('visit_date') || $errors->has('resolved_date') || $errors->has('closed_date') || $errors->has('reopen_date') || $errors->has('root_cause') || $errors->has('engineer_id'))
                                     <div class="alert alert-danger">
+                                        @if ($errors->has('engineer_id'))
+                                            <p><strong>Engineer error:</strong> {{ $errors->first('engineer_id') }}</p>
+                                        @endif
                                         @if ($errors->has('root_cause'))
                                             <p><strong>Root cause error:</strong> {{ $errors->first('root_cause') }}</p>
                                         @endif

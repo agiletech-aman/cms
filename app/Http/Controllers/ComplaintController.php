@@ -769,7 +769,17 @@ class ComplaintController extends Controller
     ///////validator--ash---
  
     $validator->after(function ($validator) use ($complaint, $request) {
- 
+
+    // Engineer must belong to this complaint's warehouse (currently assigned one is allowed)
+    if ($request->filled('engineer_id') && $request->engineer_id != $complaint->engineer_id) {
+        $allowed = \App\Models\Engineer::where('id', $request->engineer_id)
+            ->whereHas('warehouses', fn ($q) => $q->where('users.id', $complaint->user_id))
+            ->exists();
+        if (!$allowed) {
+            $validator->errors()->add('engineer_id', 'Selected engineer is not mapped to this warehouse.');
+        }
+    }
+
     // Convert stored DB values
     $createdAt   = Carbon::parse($complaint->created_at);
     $storedVisit = $complaint->visit_date ? Carbon::parse($complaint->visit_date) : null;
