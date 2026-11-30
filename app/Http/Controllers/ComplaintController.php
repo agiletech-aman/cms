@@ -759,8 +759,20 @@ class ComplaintController extends Controller
         'reopen_date'       => 'nullable|date',
         'remark'            => 'nullable|string',
         'root_cause'        => ['nullable', 'required_if:complaint_status,2', \Illuminate\Validation\Rule::in(Complaint::ROOT_CAUSES)],
-        'engineer_id'       => 'nullable|exists:engineers,id',
+        // L1: existing engineer id, or "other" to add a new L1 engineer inline
+        'engineer_id'       => ['nullable', function ($attr, $value, $fail) {
+            if ($value !== 'other' && !\App\Models\Engineer::where('id', $value)->where('level', 'L1')->exists()) {
+                $fail('Please select a valid L1 engineer.');
+            }
+        }],
+        'new_engineer_name'  => 'nullable|required_if:engineer_id,other|string|max:255',
+        'new_engineer_phone' => ['nullable', 'required_if:engineer_id,other', 'regex:/^[6-9][0-9]{9}$/'],
+        'l2_engineer_id'    => ['nullable', \Illuminate\Validation\Rule::exists('engineers', 'id')->where('level', 'L2')],
     ], $messages + [
+        'new_engineer_name.required_if'  => 'Engineer name is required when "Other" is selected.',
+        'new_engineer_phone.required_if' => 'Engineer mobile number is required when "Other" is selected.',
+        'new_engineer_phone.regex'       => 'Enter a valid 10 digit mobile number.',
+        'l2_engineer_id.exists'          => 'Please select a valid L2 engineer.',
         'root_cause.required_if' => 'Root cause is required when the status is Resolved.',
         'root_cause.in' => 'Please select a valid root cause.',
     ]);
@@ -771,12 +783,15 @@ class ComplaintController extends Controller
     $validator->after(function ($validator) use ($complaint, $request) {
 
     // Engineer must belong to this complaint's warehouse (currently assigned one is allowed)
-    if ($request->filled('engineer_id') && $request->engineer_id != $complaint->engineer_id) {
-        $allowed = \App\Models\Engineer::where('id', $request->engineer_id)
-            ->whereHas('warehouses', fn ($q) => $q->where('users.id', $complaint->user_id))
-            ->exists();
-        if (!$allowed) {
-            $validator->errors()->add('engineer_id', 'Selected engineer is not mapped to this warehouse.');
+    foreach (['engineer_id', 'l2_engineer_id'] as $field) {
+        $value = $request->input($field);
+        if ($value && $value !== 'other' && $value != $complaint->{$field}) {
+            $allowed = \App\Models\Engineer::where('id', $value)
+                ->whereHas('warehouses', fn ($q) => $q->where('users.id', $complaint->user_id))
+                ->exists();
+            if (!$allowed) {
+                $validator->errors()->add($field, 'Selected engineer is not mapped to this warehouse.');
+            }
         }
     }
 
@@ -1031,6 +1046,17 @@ if ($request->hasFile('complaint_files')) {
 }
  
  
+    // L1 "Other": create the engineer as L1 for this complaint's warehouse and assign it
+    if ($request->engineer_id === 'other') {
+        $newEngineer = \App\Models\Engineer::create([
+            'name'  => $request->new_engineer_name,
+            'phone' => $request->new_engineer_phone,
+            'level' => 'L1',
+        ]);
+        $newEngineer->warehouses()->sync([$complaint->user_id]);
+        $request->merge(['engineer_id' => $newEngineer->id]);
+    }
+
     // update fields if provided
     $updateData = [
         'complaint_status' => $request->complaint_status,
@@ -1065,6 +1091,9 @@ if ($request->hasFile('complaint_files')) {
     }
     if ($request->filled('engineer_id')) {
         $updateData['engineer_id'] = $request->engineer_id;
+    }
+    if ($request->filled('l2_engineer_id')) {
+        $updateData['l2_engineer_id'] = $request->l2_engineer_id;
     }
 
     $complaint->update($updateData);

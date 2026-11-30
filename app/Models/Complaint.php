@@ -68,6 +68,11 @@ class Complaint extends Model
         return $this->belongsTo(Engineer::class, 'engineer_id', 'id');
     }
 
+    public function l2Engineer()
+    {
+        return $this->belongsTo(Engineer::class, 'l2_engineer_id', 'id');
+    }
+
     public function visits()
     {
         return $this->hasMany(ComplaintVisit::class, 'complaint_id', 'id')

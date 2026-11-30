@@ -30,11 +30,13 @@
 
 <!-- ch -->
                              {{-- Page-level date validation errors (simple messages only) --}}
-                                @if ($errors->has('visit_date') || $errors->has('resolved_date') || $errors->has('closed_date') || $errors->has('reopen_date') || $errors->has('root_cause') || $errors->has('engineer_id'))
+                                @if ($errors->has('visit_date') || $errors->has('resolved_date') || $errors->has('closed_date') || $errors->has('reopen_date') || $errors->has('root_cause') || $errors->hasAny(['engineer_id', 'l2_engineer_id', 'new_engineer_name', 'new_engineer_phone']))
                                     <div class="alert alert-danger">
-                                        @if ($errors->has('engineer_id'))
-                                            <p><strong>Engineer error:</strong> {{ $errors->first('engineer_id') }}</p>
-                                        @endif
+                                        @foreach (['engineer_id', 'new_engineer_name', 'new_engineer_phone', 'l2_engineer_id'] as $engField)
+                                            @if ($errors->has($engField))
+                                                <p><strong>Engineer error:</strong> {{ $errors->first($engField) }}</p>
+                                            @endif
+                                        @endforeach
                                         @if ($errors->has('root_cause'))
                                             <p><strong>Root cause error:</strong> {{ $errors->first('root_cause') }}</p>
                                         @endif
@@ -156,8 +158,14 @@
                                     @endif
                                     @if($complaint->engineer)
                                         <div class="col-4">
-                                            <p><strong>Assigned Engineer: </strong> {{ $complaint->engineer->name }}
+                                            <p><strong>L1 Engineer: </strong> {{ $complaint->engineer->name }}
                                                 ({{ $complaint->engineer->phone }})</p>
+                                        </div>
+                                    @endif
+                                    @if($complaint->l2Engineer)
+                                        <div class="col-4">
+                                            <p><strong>L2 Engineer: </strong> {{ $complaint->l2Engineer->name }}
+                                                ({{ $complaint->l2Engineer->phone }})</p>
                                         </div>
                                     @endif
                                     @if(!empty($complaint->root_cause))
@@ -391,27 +399,71 @@
                                         </select>
                                     </div>
 
+                                    @php
+                                        // Only engineers mapped to this complaint's warehouse (+ currently assigned ones)
+                                        $assignableEngineers = \App\Models\Engineer::where(function ($q) use ($complaint) {
+                                                $q->whereHas('warehouses', fn ($w) => $w->where('users.id', $complaint->user_id))
+                                                  ->orWhereIn('id', array_filter([$complaint->engineer_id, $complaint->l2_engineer_id]));
+                                            })
+                                            ->orderBy('name')->get();
+                                        $l1Engineers = $assignableEngineers->where('level', 'L1');
+                                        $l2Engineers = $assignableEngineers->where('level', 'L2');
+                                        $selectedL1 = (string) old('engineer_id', $complaint->engineer_id);
+                                    @endphp
                                     <div class="col-md-10 mb-3" id="engineer_div">
-                                        <label>Assign Engineer</label>
+                                        <label>L1 Engineer</label>
                                         <select class="form-select" name="engineer_id" id="engineer_id">
-                                            <option value="">Select Engineer</option>
-                                            @php
-                                                // Only engineers mapped to this complaint's warehouse (+ currently assigned one)
-                                                $assignableEngineers = \App\Models\Engineer::whereHas('warehouses', fn ($q) => $q->where('users.id', $complaint->user_id))
-                                                    ->orWhere('id', $complaint->engineer_id)
-                                                    ->orderBy('level')->orderBy('name')->get()->groupBy('level');
-                                            @endphp
-                                            @foreach($assignableEngineers as $lvl => $engs)
-                                                <optgroup label="{{ $lvl }} Engineers">
-                                                    @foreach($engs as $eng)
-                                                        <option value="{{ $eng->id }}" {{ old('engineer_id', $complaint->engineer_id) == $eng->id ? 'selected' : '' }}>
-                                                            {{ $eng->name }} ({{ $eng->phone }})
-                                                        </option>
-                                                    @endforeach
-                                                </optgroup>
+                                            <option value="">Select L1 Engineer</option>
+                                            @foreach($l1Engineers as $eng)
+                                                <option value="{{ $eng->id }}" {{ $selectedL1 === (string) $eng->id ? 'selected' : '' }}>
+                                                    {{ $eng->name }} ({{ $eng->phone }})
+                                                </option>
+                                            @endforeach
+                                            <option value="other" {{ $selectedL1 === 'other' ? 'selected' : '' }}>Other (Add New L1 Engineer)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="row" id="new_engineer_div" style="{{ $selectedL1 === 'other' ? '' : 'display:none;' }}">
+                                        <div class="col-md-5 mb-3">
+                                            <label>Engineer Name <code>*</code></label>
+                                            <input type="text" class="form-control" name="new_engineer_name" id="new_engineer_name"
+                                                value="{{ old('new_engineer_name') }}" placeholder="Engineer Name" maxlength="255">
+                                        </div>
+                                        <div class="col-md-5 mb-3">
+                                            <label>Mobile Number <code>*</code></label>
+                                            <input type="text" class="form-control" name="new_engineer_phone" id="new_engineer_phone"
+                                                value="{{ old('new_engineer_phone') }}" placeholder="10 digit mobile number"
+                                                maxlength="10" pattern="[6-9][0-9]{9}" inputmode="numeric">
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-10 mb-3" id="l2_engineer_div">
+                                        <label>L2 Engineer</label>
+                                        <select class="form-select" name="l2_engineer_id" id="l2_engineer_id">
+                                            <option value="">Select L2 Engineer</option>
+                                            @foreach($l2Engineers as $eng)
+                                                <option value="{{ $eng->id }}" {{ (string) old('l2_engineer_id', $complaint->l2_engineer_id) === (string) $eng->id ? 'selected' : '' }}>
+                                                    {{ $eng->name }} ({{ $eng->phone }})
+                                                </option>
                                             @endforeach
                                         </select>
                                     </div>
+                                    <script>
+                                        document.addEventListener('DOMContentLoaded', function () {
+                                            var l1 = document.getElementById('engineer_id');
+                                            var box = document.getElementById('new_engineer_div');
+                                            var name = document.getElementById('new_engineer_name');
+                                            var phone = document.getElementById('new_engineer_phone');
+                                            function toggleNewEngineer() {
+                                                var isOther = l1.value === 'other';
+                                                box.style.display = isOther ? '' : 'none';
+                                                name.required = isOther;
+                                                phone.required = isOther;
+                                            }
+                                            l1.addEventListener('change', toggleNewEngineer);
+                                            toggleNewEngineer();
+                                        });
+                                    </script>
 
                                     <div class="col-md-10 mb-3" id="root_cause_div">
                                         <label>Root Cause</label><code id="root_cause_required" style="display:none;">*</code>
