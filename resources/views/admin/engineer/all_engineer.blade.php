@@ -21,28 +21,25 @@
                     <div class="card-body">
                         <h4 class="card-title">{{ $level ? $level . ' Engineers' : 'All Engineers' }}</h4><br><br>
 
-                        <table id="example1" class="table table-bordered dt-responsive nowrap"
-                            style="border-collapse: collapse; border-spacing: 0; width: 100%;">
+                        <table id="example1" class="table table-bordered align-middle" style="border-collapse: collapse; border-spacing: 0; width: 100%; table-layout: fixed;">
                             <thead>
                                 <tr>
-                                    <th>Sl</th>
-                                    <th>Name</th>
-                                    <th>Email</th>
-                                    <th>Mobile Number</th>
-                                    <th>Level</th>
-                                    <th>Warehouses</th>
-                                    <th>Action</th>
+                                    <th style="width:5%">Sl</th>
+                                    <th style="width:22%">Name</th>
+                                    <th style="width:13%">Mobile Number</th>
+                                    <th style="width:7%">Level</th>
+                                    <th style="width:43%">Warehouses</th>
+                                    <th style="width:10%">Action</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach($engineers as $item)
                                     <tr>
                                         <td>{{ $loop->iteration }}</td>
-                                        <td>{{ $item->name }}</td>
-                                        <td>{{ $item->email }}</td>
+                                        <td style="white-space:normal; word-break:break-word">{{ $item->name }}</td>
                                         <td>{{ $item->phone }}</td>
                                         <td>{{ $item->level }}</td>
-                                        <td style="white-space:normal">{{ $item->warehouses->pluck('username')->implode(', ') ?: 'N/A' }}</td>
+                                        <td style="white-space:normal; word-break:break-word">{{ $item->warehouses->pluck('username')->implode(', ') ?: 'N/A' }}</td>
                                         <td>
                                             <a href="{{ route('edit.engineer', $item->id) }}" class="btn btn-info sm" title="Edit Data"><i class="fas fa-edit"></i></a>
                                             <a href="{{ route('delete.engineer', $item->id) }}" class="btn btn-danger sm" id="delete" title="Delete Data"><i class="fas fa-trash-alt"></i></a>
@@ -66,6 +63,8 @@
     $("#example1").DataTable({
         pageLength: 25,
         aaSorting: [],
+        autoWidth: false,
+        responsive: false,
         language: {
             paginate: {
                 previous: "<i class='mdi mdi-chevron-left'>",

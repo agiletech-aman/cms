@@ -74,14 +74,12 @@ class EngineerController extends Controller
     {
         $data = $request->validate([
             'name'  => 'required|string|max:255',
-            'email' => ['required', 'email', 'max:255', Rule::unique('engineers', 'email')->ignore($ignoreId)],
             'phone' => ['required', 'regex:/^[6-9][0-9]{9}$/'],
             'level' => ['required', Rule::in(Engineer::LEVELS)],
             'warehouse_ids' => 'required|array|min:1',
             'warehouse_ids.*' => 'integer|exists:users,id',
         ], [
             'phone.regex' => 'Enter a valid 10 digit mobile number.',
-            'email.unique' => 'This email is already added.',
             'warehouse_ids.required' => 'Select at least one warehouse.',
         ]);
         unset($data['warehouse_ids']);
