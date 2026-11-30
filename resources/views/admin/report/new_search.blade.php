@@ -111,6 +111,7 @@
                                     <th>Subject</th>
                                     <th>Description</th>
                                     <th>Complaint Status</th>
+                                    <th>Root Cause</th>
                                     <th>In Progress Remark</th>
                                     <th>In Progress File</th>
                                     <th>Resolved Remark</th>
@@ -183,6 +184,7 @@
                                         @endphp
                                         {{ $complaintStatusLabels[$item->complaint_status] }}
                                     </td>
+                                    <td>{{ $item->root_cause ?? 'N/A' }}</td>
                                     @include('admin.report.partials.complaint_remarks_and_files', ['item' => $item])
                                     <td>{{ $item->created_at->format('d-m-Y H:i:s') }}</td>
 
@@ -239,11 +241,11 @@
 @php
     $includeRemarkAndFileColumnsInExport = Auth::user()->hasRole('Railtel');
     $reportExportColumns = $includeRemarkAndFileColumnsInExport
-        ? range(0, 18)
-        : array_merge(range(0, 7), range(14, 18));
+        ? range(0, 19)
+        : array_merge(range(0, 8), range(15, 19));
 @endphp
 @include('admin.report.partials.complaint_excel_link_helper', [
-    'fileColumnIndexes' => $includeRemarkAndFileColumnsInExport ? [9, 11, 13] : []
+    'fileColumnIndexes' => $includeRemarkAndFileColumnsInExport ? [10, 12, 14] : []
 ])
 @if(Auth::user()->can('report.download'))
 <script type="text/javascript">
@@ -347,7 +349,7 @@
             }
         }],
         columnDefs: [{
-            targets: [1, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18],
+            targets: [1, 6, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19],
             visible: false
         }, ],
 
@@ -376,7 +378,7 @@
         "autoWidth": false,
 
         columnDefs: [{
-            targets: [1, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18],
+            targets: [1, 6, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19],
             visible: false
         }, ],
 

@@ -392,10 +392,20 @@
                                         <label>Assign Engineer</label>
                                         <select class="form-select" name="engineer_id" id="engineer_id">
                                             <option value="">Select Engineer</option>
-                                            @foreach(\App\Models\Engineer::orderBy('name')->get() as $eng)
-                                                <option value="{{ $eng->id }}" {{ old('engineer_id', $complaint->engineer_id) == $eng->id ? 'selected' : '' }}>
-                                                    {{ $eng->name }} ({{ $eng->phone }})
-                                                </option>
+                                            @php
+                                                // Only engineers mapped to this complaint's warehouse (+ currently assigned one)
+                                                $assignableEngineers = \App\Models\Engineer::whereHas('warehouses', fn ($q) => $q->where('users.id', $complaint->user_id))
+                                                    ->orWhere('id', $complaint->engineer_id)
+                                                    ->orderBy('level')->orderBy('name')->get()->groupBy('level');
+                                            @endphp
+                                            @foreach($assignableEngineers as $lvl => $engs)
+                                                <optgroup label="{{ $lvl }} Engineers">
+                                                    @foreach($engs as $eng)
+                                                        <option value="{{ $eng->id }}" {{ old('engineer_id', $complaint->engineer_id) == $eng->id ? 'selected' : '' }}>
+                                                            {{ $eng->name }} ({{ $eng->phone }})
+                                                        </option>
+                                                    @endforeach
+                                                </optgroup>
                                             @endforeach
                                         </select>
                                     </div>

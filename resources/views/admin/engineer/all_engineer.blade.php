@@ -7,9 +7,9 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0">All Engineers</h4>
+                    <h4 class="mb-sm-0">{{ $level ? $level . ' Engineers' : 'All Engineers' }}</h4>
                     <div class="page-title-right">
-                        <a href="{{ route('add.engineer') }}" class="btn btn-info">Add Engineer</a>
+                        <a href="{{ route('add.engineer', $level ? ['level' => $level] : []) }}" class="btn btn-info">Add {{ $level }} Engineer</a>
                     </div>
                 </div>
             </div>
@@ -19,7 +19,7 @@
             <div class="col-12">
                 <div class="card">
                     <div class="card-body">
-                        <h4 class="card-title">All Engineers</h4><br><br>
+                        <h4 class="card-title">{{ $level ? $level . ' Engineers' : 'All Engineers' }}</h4><br><br>
 
                         <table id="example1" class="table table-bordered dt-responsive nowrap"
                             style="border-collapse: collapse; border-spacing: 0; width: 100%;">
@@ -29,6 +29,8 @@
                                     <th>Name</th>
                                     <th>Email</th>
                                     <th>Mobile Number</th>
+                                    <th>Level</th>
+                                    <th>Warehouses</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -39,6 +41,8 @@
                                         <td>{{ $item->name }}</td>
                                         <td>{{ $item->email }}</td>
                                         <td>{{ $item->phone }}</td>
+                                        <td>{{ $item->level }}</td>
+                                        <td style="white-space:normal">{{ $item->warehouses->pluck('username')->implode(', ') ?: 'N/A' }}</td>
                                         <td>
                                             <a href="{{ route('edit.engineer', $item->id) }}" class="btn btn-info sm" title="Edit Data"><i class="fas fa-edit"></i></a>
                                             <a href="{{ route('delete.engineer', $item->id) }}" class="btn btn-danger sm" id="delete" title="Delete Data"><i class="fas fa-trash-alt"></i></a>

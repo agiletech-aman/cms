@@ -246,6 +246,8 @@
                                 <span>Engineers</span>
                             </a>
                             <ul class="sub-menu" aria-expanded="false">
+                                <li><a href="{{ route('all.engineer', ['level' => 'L1']) }}">L1 Engineer</a></li>
+                                <li><a href="{{ route('all.engineer', ['level' => 'L2']) }}">L2 Engineer</a></li>
                                 <li><a href="{{ route('all.engineer') }}">All Engineers</a></li>
                                 <li><a href="{{ route('add.engineer') }}">Add Engineer</a></li>
                             </ul>
