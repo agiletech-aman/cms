@@ -84,7 +84,7 @@
                                 @endif
                                 <div class="col-6">
                                     @if(empty($visit->visit_date))
-                                        @if((Auth::user()->hasAnyRole(['Railtel', 'SuperAdmin','Vendor'])))
+                                        @if((Auth::user()->hasAnyRole(['Railtel', 'SuperAdmin','Vendor','WarehouseManager'])))
                                             <button type="button" class="btn btn-primary waves-effect waves-light"
                                                 data-bs-toggle="modal" data-bs-target=".update-quarterlyvisit-status">Update
                                                 Quarterly Inspection Report Status</button>
