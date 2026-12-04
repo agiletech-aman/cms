@@ -150,13 +150,27 @@ class QuarterlyVisitController extends Controller
 
     public function UpdateQuarterlyVisitStatus(Request $request, $id)
     {
+        $request->validate([
+            'certificate_image' => 'required|file|mimes:jpeg,jpg,png,pdf|max:2048',
+        ], [
+            'certificate_image.required' => 'Please upload an image or PDF.',
+            'certificate_image.mimes' => 'Only JPG, JPEG, PNG or PDF files are allowed.',
+            'certificate_image.max' => 'File size must not exceed 2 MB.',
+        ]);
+
         if ($request->file('certificate_image')) {
 
-            $manager = new ImageManager(new Driver());
-            $name_gen = hexdec(uniqid()) . '.' . $request->file('certificate_image')->getClientOriginalExtension();
-            $img = $manager->read($request->file('certificate_image'));
-            // $img = $img->resize(523, 605);
-            $img->toJpeg(80)->save(base_path('public/upload/certificate_image/' . $name_gen));
+            $file = $request->file('certificate_image');
+            $ext = strtolower($file->getClientOriginalExtension());
+            $name_gen = hexdec(uniqid()) . '.' . $ext;
+
+            if ($ext === 'pdf') {
+                $file->move(base_path('public/upload/certificate_image'), $name_gen);
+            } else {
+                $manager = new ImageManager(new Driver());
+                $img = $manager->read($file);
+                $img->toJpeg(80)->save(base_path('public/upload/certificate_image/' . $name_gen));
+            }
             $save_url = 'upload/certificate_image/' . $name_gen;
 
 

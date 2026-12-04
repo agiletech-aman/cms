@@ -76,9 +76,14 @@
                                 @if(!empty($visit->certificate_image))
                                     <div class="col-4">
 
-                                        <a href="{{ asset($visit->certificate_image) }}" download target="_blank"
-                                            rel="noopener noreferrer"><img src="{{ asset($visit->certificate_image) }}"
-                                                class="img-thumbnail" alt="profile-image"></a>
+                                        @if(strtolower(pathinfo($visit->certificate_image, PATHINFO_EXTENSION)) === 'pdf')
+                                            <a href="{{ asset($visit->certificate_image) }}" target="_blank"
+                                                rel="noopener noreferrer" class="btn btn-outline-primary">View PDF</a>
+                                        @else
+                                            <a href="{{ asset($visit->certificate_image) }}" download target="_blank"
+                                                rel="noopener noreferrer"><img src="{{ asset($visit->certificate_image) }}"
+                                                    class="img-thumbnail" alt="profile-image"></a>
+                                        @endif
 
                                     </div>
                                 @endif
@@ -131,8 +136,29 @@
             name="certificate_image"
             id="certificate_image"
             required
-            accept=".jpeg,.jpg,.png,.gif,.svg,.pdf,.doc,.docx">
+            accept=".jpeg,.jpg,.png,.pdf">
     </div>
+    <small class="text-muted">Only JPG, JPEG, PNG or PDF allowed. Maximum file size 2 MB.</small>
+    <div class="text-danger small" id="certificate_image_error"></div>
+    @error('certificate_image')
+        <div class="text-danger small">{{ $message }}</div>
+    @enderror
+    <script>
+        document.getElementById('certificate_image').addEventListener('change', function () {
+            var err = document.getElementById('certificate_image_error');
+            err.textContent = '';
+            var f = this.files[0];
+            if (!f) return;
+            var ext = f.name.split('.').pop().toLowerCase();
+            if (['jpg', 'jpeg', 'png', 'pdf'].indexOf(ext) === -1) {
+                err.textContent = 'Only JPG, JPEG, PNG or PDF files are allowed.';
+                this.value = '';
+            } else if (f.size > 2 * 1024 * 1024) {
+                err.textContent = 'File size must not exceed 2 MB.';
+                this.value = '';
+            }
+        });
+    </script>
 </div>
                             <div class="row" id="remark_div">
                                 <div class="col-md-12 mb-3">
