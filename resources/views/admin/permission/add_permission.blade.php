@@ -49,7 +49,7 @@
                                         <option value="complaint">Complaint</option>
                                         <option value="oldcomplaint">OldComplaint</option>
                                         <option value="incident">Incident</option>
-                                        <option value="quarterlyVisit">Quarterly Visit</option>
+                                        <option value="quarterlyVisit">Quarterly Inspection Report</option>
                                         <option value="report">Report</option>
                                         <option value="state">State</option>
                                         <option value="region">Region</option>

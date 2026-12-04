@@ -12,11 +12,11 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0">Quarterly Visit</h4>
+                    <h4 class="mb-sm-0">Quarterly Inspection Report</h4>
 
                     <div class="page-title-right">
                         @if(Auth::user()->can('quarterlyVisit.list'))
-                        <a href="{{ route('all.quarterlyvisit') }}" class="btn btn-info">View All Quarterly Visit</a>
+                        <a href="{{ route('all.quarterlyvisit') }}" class="btn btn-info">View All Quarterly Inspection Report</a>
                         @endif
                     </div>
 
@@ -30,7 +30,7 @@
                 <div class="card">
                     <div class="card-body">
 
-                        <h4 class="card-title">Edit Quarterly Visit</h4><br><br>
+                        <h4 class="card-title">Edit Quarterly Inspection Report</h4><br><br>
                         <form method="POST" action="{{ route('update.quarterlyvisit', $visits->id) }}" enctype="multipart/form-data">
                             @csrf
 
@@ -82,7 +82,7 @@
                             </div>
                             <!-- end row -->
 
-                            <input type="submit" class="btn btn-info waves-effect waves-light" value="Update Quarterly Visit">
+                            <input type="submit" class="btn btn-info waves-effect waves-light" value="Update Quarterly Inspection Report">
 
                         </form>
 

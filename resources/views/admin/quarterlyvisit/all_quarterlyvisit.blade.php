@@ -13,11 +13,11 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0">All Quarterly Visit</h4>
+                    <h4 class="mb-sm-0">All Quarterly Inspection Report</h4>
 
                     <div class="page-title-right">
                         @if(Auth::user()->can('quarterlyVisit.add'))
-                            <a href="{{ route('add.quarterlyvisit') }}" class="btn btn-info">Add Quarterly Visit</a>
+                            <a href="{{ route('add.quarterlyvisit') }}" class="btn btn-info">Add Quarterly Inspection Report</a>
                         @endif
                     </div>
 
@@ -31,7 +31,7 @@
                 <div class="card">
                     <div class="card-body">
 
-                        <h4 class="card-title">All Quarterly Visits</h4><br><br>
+                        <h4 class="card-title">All Quarterly Inspection Reports</h4><br><br>
 
                         <table id="example1" class="table table-bordered dt-responsive nowrap"
                             style="border-collapse: collapse; border-spacing: 0; width: 100%;">
@@ -42,7 +42,7 @@
                                     <th>Sites</th>
                                     <th>Schedule Dates</th>
                                     <th>Visit Phase</th>
-                                    <th>Visit Date</th>
+{{-- <th>Visit Date</th> --}}
                                     <th>Created At</th>
                                     @if(Auth::user()->can('quarterlyVisit.edit') or Auth::user()->can('quarterlyVisit.delete') or Auth::user()->can('quarterlyVisit.detail') or Auth::user()->can('quarterlyVisit.closed'))
                                         <th>Action</th>
@@ -64,7 +64,7 @@
                                         <td>{{ $item->start_date }} to {{ $item->end_date }}</td>
 
                                         <td>Phase {{ $item->phase_id }}</td>
-                                        <td>{{ !empty($item->visit_date) ? $item->visit_date : 'N/A' }}</td>
+                                        {{-- <td>{{ !empty($item->visit_date) ? $item->visit_date : 'N/A' }}</td> --}}
 
                                         <td>{{ $item->created_at->format('d-m-Y H:i:s') }}</td>
                                         @if(Auth::user()->can('quarterlyVisit.edit') or Auth::user()->can('quarterlyVisit.delete') or Auth::user()->can('quarterlyVisit.detail'))

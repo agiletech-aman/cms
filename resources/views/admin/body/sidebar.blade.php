@@ -121,14 +121,14 @@
                         <li>
                             <a href="javascript: void(0);" class="has-arrow waves-effect">
                                 <i class="ri-file-user-fill"></i>
-                                <span>Quarterly Visit</span>
+                                <span>Quarterly Inspection Report</span>
                             </a>
                             <ul class="sub-menu" aria-expanded="false">
                                 @if(Auth::user()->can('quarterlyVisit.list'))
-                                    <li><a href="{{ route('all.quarterlyvisit') }}">All Quarterly Visit</a></li>
+                                    <li><a href="{{ route('all.quarterlyvisit') }}">All Quarterly Inspection Report</a></li>
                                 @endif
                                 @if(Auth::user()->can('quarterlyVisit.add'))
-                                    <li><a href="{{ route('add.quarterlyvisit') }}">Add Quarterly Visit</a></li>
+                                    <li><a href="{{ route('add.quarterlyvisit') }}">Add Quarterly Inspection Report</a></li>
                                 @endif
                             </ul>
                         </li>

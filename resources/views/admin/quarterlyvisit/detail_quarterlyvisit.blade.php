@@ -10,7 +10,7 @@
         <div class="row">
             <div class="col-12">
                 <div class="page-title-box d-sm-flex align-items-center justify-content-between">
-                    <h4 class="mb-sm-0">Quarterly Visit Details </h4>
+                    <h4 class="mb-sm-0">Quarterly Inspection Report Details </h4>
 
                     <div class="page-title-right">
 
@@ -84,10 +84,10 @@
                                 @endif
                                 <div class="col-6">
                                     @if(empty($visit->visit_date))
-                                        @if((Auth::user()->hasAnyRole(['Railtel', 'SuperAdmin'])))
+                                        @if((Auth::user()->hasAnyRole(['Railtel', 'SuperAdmin','Vendor'])))
                                             <button type="button" class="btn btn-primary waves-effect waves-light"
                                                 data-bs-toggle="modal" data-bs-target=".update-quarterlyvisit-status">Update
-                                                Quarterly Visit Status</button>
+                                                Quarterly Inspection Report Status</button>
                                         @endif
                                     @endif
                                 </div>
@@ -107,7 +107,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title">Update Quarterly Visit Status</h5>
+                    <h5 class="modal-title">Update Quarterly Inspection Report Status</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
@@ -117,20 +117,23 @@
 
                         <div class="row">
 
-                            <div class="row" id="closed_div">
+{{--                             <div class="row" id="closed_div">
                                 <div class="col-md-12 mb-3">
                                     <label>Visit Date</label>
                                     <input type="date" class="form-control" name="visit_date" id="visit_date" required>
                                 </div>
-                            </div>
+                            </div> --}}
                             <div class="col-md-10 mb-3">
-                                <label>Certificate Image</label>
-                                <div class="input-group">
-                                    <input type="file" class="form-control" name="certificate_image"
-                                        id="certificate_image" required accept=".jpeg,.jpg,.png,.gif,.svg">
-                                </div>
-
-                            </div>
+    <label>Certificate Image / Document</label>
+    <div class="input-group">
+        <input type="file"
+            class="form-control"
+            name="certificate_image"
+            id="certificate_image"
+            required
+            accept=".jpeg,.jpg,.png,.gif,.svg,.pdf,.doc,.docx">
+    </div>
+</div>
                             <div class="row" id="remark_div">
                                 <div class="col-md-12 mb-3">
                                     <label>Remark</label>
@@ -140,14 +143,11 @@
                         </div>
 
                         <input type="submit" class="btn btn-info waves-effect waves-light"
-                            value="Update Quarterly Visit">
+                            value="Update Quarterly Inspection Report">
 
                     </form>
                 </div>
             </div><!-- /.modal-content -->
         </div><!-- /.modal-dialog -->
     </div><!-- /.modal -->
-
-
-
-    @endsection
+@endsection

@@ -48,7 +48,7 @@
                                         
                                         <option value="oldcomplaint" {{ $permission->group_name=='oldcomplaint' ? 'selected' : '' }}>OldComplaint</option>
                                         <option value="incident" {{ $permission->group_name=='incident' ? 'selected' : '' }}>Incident</option>
-                                        <option value="quarterlyVisit" {{ $permission->group_name=='quarterlyVisit' ? 'selected' : '' }}>Quarterly Visit</option>
+                                        <option value="quarterlyVisit" {{ $permission->group_name=='quarterlyVisit' ? 'selected' : '' }}>Quarterly Inspection Report</option>
                                         <option value="report" {{ $permission->group_name=='report' ? 'selected' : '' }}>Report</option>
                                         <option value="state" {{ $permission->group_name=='state' ? 'selected' : '' }}>State</option>
                                         <option value="region" {{ $permission->group_name=='region' ? 'selected' : '' }}>Region</option>
