@@ -93,6 +93,23 @@ class IncidentController extends Controller
         // Notification::send($user_admin, new IncidentNotification($incident));
 
 
+        // Save images attached while creating the incident
+        if ($request->hasFile('incident_files')) {
+            $request->validate([
+                'incident_files.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+            ]);
+            foreach ($request->file('incident_files') as $file) {
+                $name_gen = hexdec(uniqid()) . '.' . $file->getClientOriginalExtension();
+                $file->move(public_path('upload/incident_image'), $name_gen);
+                IncidentImage::insert([
+                    'incident_id'    => $incident->id,
+                    'user_id'        => Auth::id(),
+                    'incident_image' => 'upload/incident_image/' . $name_gen,
+                    'created_at'     => Carbon::now(),
+                ]);
+            }
+        }
+
         return redirect()->route('all.incident')->with([
             'message' => 'Incident Added Successfully',
             'alert-type' => 'success'

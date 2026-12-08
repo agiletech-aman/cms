@@ -68,6 +68,12 @@
                                             <textarea name="description" class="form-control" id="description" cols="30" rows="10"></textarea>
                                         </div>
                                     </div>
+                                    <div class="row mb-3">
+                                        <label for="incident_files" class="col-sm-2 col-form-label">Images</label>
+                                        <div class="col-sm-10">
+                                            <input type="file" class="form-control" name="incident_files[]" id="incident_files" multiple accept=".jpeg,.jpg,.png,.gif,.webp">
+                                        </div>
+                                    </div>
 
 
                                     <!-- <div class="row mb-3">

@@ -155,11 +155,22 @@
                                         </div>
                                     @endif
                                     <div class="col-4">
-                                        @if(!empty($incident->incident_image))
-                                            <a href="{{ asset($visit->certificate_image) }}" download target="_blank"
-                                                rel="noopener noreferrer"><img src="{{ asset($incident->incident_image) }}"
-                                                    class="img-thumbnail" alt="profile-image"></a>
-                                        @endif
+                                        @php
+                                            $incidentImages = collect();
+                                            if ($incident->image_src) {
+                                                $incidentImages->push($incident->image_src);
+                                            }
+                                            // Images attached at creation time (not tied to a status update)
+                                            foreach (App\Models\IncidentImage::where('incident_id', $incident->id)->whereNull('comment_id')->get() as $img) {
+                                                $src = App\Models\Incident::resolveImageSrc($img->incident_image);
+                                                if ($src) { $incidentImages->push($src); }
+                                            }
+                                        @endphp
+                                        @foreach($incidentImages as $src)
+                                            <a href="{{ $src }}" target="_blank" rel="noopener noreferrer" class="d-inline-block me-2 mb-2">
+                                                <img src="{{ $src }}" class="img-thumbnail" style="max-width: 200px;" alt="incident-image">
+                                            </a>
+                                        @endforeach
                                     </div>
                                     <div class="col-6">
                                         @if($incident->incident_status != 4)
