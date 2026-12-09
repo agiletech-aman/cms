@@ -130,8 +130,6 @@
                                         <th>Created At</th>
                                         <th>Resolved Date</th>
                                         <th>Closed Date</th>
-                                        <th>LD Days</th>
-                                        <th>LD Amount</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -216,8 +214,6 @@
 
 
 
-                                            <td>{{ $unpaidDays  }}</td>
-                                            <td>{{ $displayedAmount }}</td>
 
 
                                         </tr>
@@ -251,10 +247,10 @@
 
 <script src="https://cdn.datatables.net/select/1.4.0/js/dataTables.select.min.js"></script>
 @php
-    $includeRemarkAndFileColumnsInExport = Auth::user()->hasRole('Railtel');
+    $includeRemarkAndFileColumnsInExport = true;
     $reportExportColumns = $includeRemarkAndFileColumnsInExport
-        ? range(0, 19)
-        : array_merge(range(0, 8), range(15, 19));
+        ? range(0, 17)
+        : array_merge(range(0, 8), range(15, 17));
 @endphp
 @include('admin.report.partials.complaint_excel_link_helper', [
     'fileColumnIndexes' => $includeRemarkAndFileColumnsInExport ? [10, 12, 14] : []
@@ -301,7 +297,7 @@
                     }
                 }],
                 columnDefs: [{
-                    targets: [1, 6, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19],
+                    targets: [1, 6, 9, 10, 11, 12, 13, 14, 16, 17],
                     visible: false
                 },],
 
@@ -330,7 +326,7 @@
                 "autoWidth": false,
 
                 columnDefs: [{
-                    targets: [1, 6, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19],
+                    targets: [1, 6, 9, 10, 11, 12, 13, 14, 16, 17],
                     visible: false
                 },],
 

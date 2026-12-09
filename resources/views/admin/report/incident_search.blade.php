@@ -219,7 +219,7 @@
 
 <script src="https://cdn.datatables.net/select/1.4.0/js/dataTables.select.min.js"></script>
 @php
-    $includeRemarkAndFileColumnsInExport = Auth::user()->hasRole('Railtel');
+    $includeRemarkAndFileColumnsInExport = true;
     $reportExportColumns = $includeRemarkAndFileColumnsInExport
         ? range(0, 15)
         : array_merge(range(0, 6), range(13, 15));
