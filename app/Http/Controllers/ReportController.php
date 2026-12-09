@@ -76,7 +76,7 @@ class ReportController extends Controller
             $warehouses = User::role('WarehouseManager')->get();
             $regionalManagers = User::role('RegionalManager')->get();
         } elseif ($userid->hasRole('RegionalManager')) {
-            $allincidents = Incident::join('users', 'users.id', '=', 'incidents.user_id')->where('users.region_id', $userid->region_id)->orderBy('incidents.created_at', 'DESC')->get(['incidents.id', 'incidents.user_id', 'incidents.incident_id', 'incidents.subject', 'incidents.description', 'incidents.complaint_image', 'incidents.incident_status', 'incidents.created_at', 'incidents.closed_date', 'incidents.resolved_date']);
+            $allincidents = Incident::join('users', 'users.id', '=', 'incidents.user_id')->where('users.region_id', $userid->region_id)->orderBy('incidents.created_at', 'DESC')->get(['incidents.id', 'incidents.user_id', 'incidents.incident_id', 'incidents.subject', 'incidents.description', 'incidents.incident_status', 'incidents.created_at', 'incidents.closed_date', 'incidents.resolved_date']);
             $warehouses = User::role('WarehouseManager')->where('users.region_id', $userid->region_id)->get();
             $regionalManagers = User::role('RegionalManager')->where('users.region_id', $userid->region_id)->get();
         } elseif ($userid->hasRole(['WarehouseManager', 'CorporateOffice'])) {
@@ -293,7 +293,7 @@ class ReportController extends Controller
             'incidents.incident_id', 'incidents.subject',
             'incidents.description', 'incidents.incident_status',
             'incidents.created_at', 'incidents.resolved_date',
-            'incidents.closed_date', 'incidents.complaint_image'
+            'incidents.closed_date'
         ]);
         $incidents->loadMissing(['statusUpdates', 'uploadedFiles']);
 

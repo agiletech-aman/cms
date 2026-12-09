@@ -23,5 +23,5 @@ Route::post('/login', [App\Http\Controllers\Api\ComplaintApiController::class, '
 Route::controller(App\Http\Controllers\Api\ComplaintApiController::class)->group(function () {
     Route::post('/logout', 'Logout');
     Route::get('/complaints/summary', 'Summary');
-    Route::get('/complaints', 'List');
+    Route::get('/complaints/data', 'List');
 });
