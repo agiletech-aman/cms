@@ -103,13 +103,13 @@
                                     </div>
 
                                     <div class="row mb-3">
-                                        <label for="phase_id" class="col-sm-2 col-form-label">Quarterly Phase</label>
+                                        <label for="phase_id" class="col-sm-2 col-form-label">Quarter</label>
                                         <div class="col-sm-10">
                                             <select class="select2 form-select" required name="phase_id"
-                                                id="ro_phase_id" data-placeholder="Select Phase">
+                                                id="ro_phase_id" data-placeholder="Select Quarter">
                                                 <option value=""></option>
                                                 @for($i = 1; $i <= 20; $i++)
-                                                    <option value="{{ $i }}">Phase {{ $i }}</option>
+                                                    <option value="{{ $i }}">Quarter {{ $i }}</option>
                                                 @endfor
                                             </select>
                                         </div>
@@ -155,13 +155,13 @@
                                     </div>
 
                                     <div class="row mb-3">
-                                        <label for="phase_id" class="col-sm-2 col-form-label">Quarterly Phase</label>
+                                        <label for="phase_id" class="col-sm-2 col-form-label">Quarter</label>
                                         <div class="col-sm-10">
                                             <select class="select2 form-select" required name="phase_id"
-                                                id="co_phase_id" data-placeholder="Select Phase">
+                                                id="co_phase_id" data-placeholder="Select Quarter">
                                                 <option value=""></option>
                                                 @for($i = 1; $i <= 20; $i++)
-                                                    <option value="{{ $i }}">Phase {{ $i }}</option>
+                                                    <option value="{{ $i }}">Quarter {{ $i }}</option>
                                                 @endfor
                                             </select>
                                         </div>
@@ -217,13 +217,13 @@
                                     </div>
 
                                     <div class="row mb-3">
-                                        <label for="phase_id" class="col-sm-2 col-form-label">Quarterly Phase</label>
+                                        <label for="phase_id" class="col-sm-2 col-form-label">Quarter</label>
                                         <div class="col-sm-10">
                                             <select class="select2 form-select" required name="phase_id" id="phase_id"
-                                                data-placeholder="Select Phase">
+                                                data-placeholder="Select Quarter">
                                                 <option value=""></option>
                                                 @for($i = 1; $i <= 20; $i++)
-                                                    <option value="{{ $i }}">Phase {{ $i }}</option>
+                                                    <option value="{{ $i }}">Quarter {{ $i }}</option>
                                                 @endfor
                                             </select>
                                         </div>
