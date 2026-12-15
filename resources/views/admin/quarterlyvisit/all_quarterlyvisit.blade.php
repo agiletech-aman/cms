@@ -41,7 +41,7 @@
                                     <th>Region</th>
                                     <th>Sites</th>
                                     <th>Schedule Dates</th>
-                                    <th>Visit Phase</th>
+                                    <th>Visit Quarter</th>
 {{-- <th>Visit Date</th> --}}
                                     <th>Created At</th>
                                     @if(Auth::user()->can('quarterlyVisit.edit') or Auth::user()->can('quarterlyVisit.delete') or Auth::user()->can('quarterlyVisit.detail') or Auth::user()->can('quarterlyVisit.closed'))
@@ -63,7 +63,7 @@
                                         <td>{{ $item['user']['username'] ?? 'ro'.strtolower($item['region']['name']) }}</td>
                                         <td>{{ $item->start_date }} to {{ $item->end_date }}</td>
 
-                                        <td>Phase {{ $item->phase_id }}</td>
+                                        <td>Quarter {{ $item->phase_id }}</td>
                                         {{-- <td>{{ !empty($item->visit_date) ? $item->visit_date : 'N/A' }}</td> --}}
 
                                         <td>{{ $item->created_at->format('d-m-Y H:i:s') }}</td>

@@ -30,13 +30,16 @@
 
 <!-- ch -->
                              {{-- Page-level date validation errors (simple messages only) --}}
-                                @if ($errors->has('visit_date') || $errors->has('resolved_date') || $errors->has('closed_date') || $errors->has('reopen_date') || $errors->has('root_cause') || $errors->hasAny(['engineer_id', 'l2_engineer_id', 'new_engineer_name', 'new_engineer_phone']))
+                                @if ($errors->has('visit_date') || $errors->has('resolved_date') || $errors->has('closed_date') || $errors->has('reopen_date') || $errors->has('remark') || $errors->has('root_cause') || $errors->hasAny(['engineer_id', 'l2_engineer_id', 'new_engineer_name', 'new_engineer_phone']))
                                     <div class="alert alert-danger">
                                         @foreach (['engineer_id', 'new_engineer_name', 'new_engineer_phone', 'l2_engineer_id'] as $engField)
                                             @if ($errors->has($engField))
                                                 <p><strong>Engineer error:</strong> {{ $errors->first($engField) }}</p>
                                             @endif
                                         @endforeach
+                                        @if ($errors->has('remark'))
+                                            <p><strong>Remark error:</strong> {{ $errors->first('remark') }}</p>
+                                        @endif
                                         @if ($errors->has('root_cause'))
                                             <p><strong>Root cause error:</strong> {{ $errors->first('root_cause') }}</p>
                                         @endif
@@ -542,8 +545,10 @@
                                 </div>
                                 <div class="row" id="remark_div">
                                     <div class="col-md-12 mb-3">
-                                        <label>Remark</label>
-                                        <textarea class="form-control" name="remark" id="remark" rows="3" disabled></textarea>
+                                        <label>Remark</label>@role('WarehouseManager')<code>*</code>@endrole
+
+                                        <textarea class="form-control" name="remark" id="remark" rows="3" disabled
+                                            @role('WarehouseManager') required @endrole></textarea>
                                     </div>
                                 </div>
                             @endif

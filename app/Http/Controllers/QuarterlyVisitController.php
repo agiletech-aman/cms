@@ -72,7 +72,7 @@ class QuarterlyVisitController extends Controller
 
         if ($exists) {
             $notification = array(
-                'message' => 'Phase ' . $request->phase_id . ' already exists for this user',
+                'message' => 'Quarter ' . $request->phase_id . ' already exists for this user',
                 'alert-type' => 'error'
             );
             return redirect()->back()->with($notification);
