@@ -757,7 +757,10 @@ class ComplaintController extends Controller
         'resolved_date'     => 'nullable|date',
         'closed_date'       => 'nullable|date',
         'reopen_date'       => 'nullable|date',
-        'remark'            => 'nullable|string',
+        // Warehouse Manager must give a remark when closing a complaint
+        'remark'            => $user->hasRole('WarehouseManager')
+            ? 'nullable|required_if:complaint_status,4|string'
+            : 'nullable|string',
         'root_cause'        => ['nullable', 'required_if:complaint_status,2', \Illuminate\Validation\Rule::in(Complaint::ROOT_CAUSES)],
         // L1: existing engineer id, or "other" to add a new L1 engineer inline
         'engineer_id'       => ['nullable', function ($attr, $value, $fail) {
@@ -773,6 +776,7 @@ class ComplaintController extends Controller
         'new_engineer_phone.required_if' => 'Engineer mobile number is required when "Other" is selected.',
         'new_engineer_phone.regex'       => 'Enter a valid 10 digit mobile number.',
         'l2_engineer_id.exists'          => 'Please select a valid L2 engineer.',
+        'remark.required_if' => 'Remark is required when closing the complaint.',
         'root_cause.required_if' => 'Root cause is required when the status is Resolved.',
         'root_cause.in' => 'Please select a valid root cause.',
     ]);
