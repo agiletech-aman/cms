@@ -515,9 +515,9 @@
 
                                     <div class="row" id="remark_div">
                                         <div class="col-md-12 mb-3">
-                                            <label>Remark</label>
+                                            <label>Remark</label><code>*</code>
                                             <textarea class="form-control" name="remark" id="remark" rows="3"
-                                                disabled></textarea>
+                                                required disabled></textarea>
                                         </div>
                                     </div>
                                 </div>
