@@ -31,7 +31,9 @@
                 <div class="card">
                     <div class="card-body">
 
-                        <h4 class="card-title">All Quarterly Inspection Reports</h4><br><br>
+                        <h4 class="card-title">All Quarterly Inspection Reports</h4><br>
+
+                        <div class="row g-2 mb-3" id="qv-filters"></div>
 
                         <table id="example1" class="table table-bordered dt-responsive nowrap"
                             style="border-collapse: collapse; border-spacing: 0; width: 100%;">
@@ -41,8 +43,10 @@
                                     <th>Region</th>
                                     <th>Sites</th>
                                     <th>Schedule Dates</th>
+                                    <th>Phase</th>
                                     <th>Visit Quarter</th>
-{{-- <th>Visit Date</th> --}}
+                                    <th>Visit Date</th>
+                                    <th>Status</th>
                                     <th>Created At</th>
                                     @if(Auth::user()->can('quarterlyVisit.edit') or Auth::user()->can('quarterlyVisit.delete') or Auth::user()->can('quarterlyVisit.detail') or Auth::user()->can('quarterlyVisit.closed'))
                                         <th>Action</th>
@@ -63,8 +67,16 @@
                                         <td>{{ $item['user']['username'] ?? 'ro'.strtolower($item['region']['name']) }}</td>
                                         <td>{{ $item->start_date }} to {{ $item->end_date }}</td>
 
+                                        <td>{{ $item->phase ?? 'Phase 1' }}</td>
                                         <td>Quarter {{ $item->phase_id }}</td>
-                                        {{-- <td>{{ !empty($item->visit_date) ? $item->visit_date : 'N/A' }}</td> --}}
+                                        <td>{{ !empty($item->visit_date) ? $item->visit_date : 'N/A' }}</td>
+                                        <td>
+                                            @if(!empty($item->visit_date) || !empty($item->certificate_image))
+                                                <span class="badge bg-success">Updated</span>
+                                            @else
+                                                <span class="badge bg-warning text-dark">Pending</span>
+                                            @endif
+                                        </td>
 
                                         <td>{{ $item->created_at->format('d-m-Y H:i:s') }}</td>
                                         @if(Auth::user()->can('quarterlyVisit.edit') or Auth::user()->can('quarterlyVisit.delete') or Auth::user()->can('quarterlyVisit.detail'))
@@ -122,7 +134,7 @@
 <script src="https://cdn.datatables.net/select/1.4.0/js/dataTables.select.min.js"></script>
 
 <script type="text/javascript">
-    $("#example1").DataTable({
+    var qvTable = $("#example1").DataTable({
         pageLength: 100,          // ✅ show 100 rows by default
     lengthMenu: [10, 25, 50, 100, 200, 500], // optional dropdown options
         language: {
@@ -150,6 +162,47 @@
 
 
     });
+
+    // Column filters: one dropdown per column (skip Sl and Action)
+    (function () {
+        var $wrap = $('#qv-filters');
+        qvTable.columns().every(function (idx) {
+            var column = this;
+            var title = $(column.header()).text().trim();
+            if (idx === 0 || title === 'Action' || title === '') return;
+
+            var $col = $('<div class="col-md-2 col-sm-4"></div>');
+            $col.append('<label class="form-label mb-1 small">' + title + '</label>');
+            var $sel = $('<select class="form-select form-select-sm"><option value="">All</option></select>');
+
+            var vals = [];
+            column.nodes().each(function (cell) {
+                var v = $(cell).text().trim();
+                if (title === 'Created At') v = v.split(' ')[0];
+                if (v && vals.indexOf(v) === -1) vals.push(v);
+            });
+            vals.sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
+            vals.forEach(function (v) { $sel.append($('<option>').val(v).text(v)); });
+
+            $sel.on('change', function () {
+                var v = $(this).val();
+                if (!v) { column.search('').draw(); return; }
+                var esc = $.fn.dataTable.util.escapeRegex(v);
+                var rx = (title === 'Created At') ? '^' + esc : '^' + esc + '$';
+                column.search(rx, true, false).draw();
+            });
+
+            $col.append($sel);
+            $wrap.append($col);
+        });
+
+        var $reset = $('<div class="col-md-2 col-sm-4 d-flex align-items-end"><button type="button" class="btn btn-secondary btn-sm">Reset Filters</button></div>');
+        $reset.find('button').on('click', function () {
+            $wrap.find('select').val('');
+            qvTable.columns().search('').draw();
+        });
+        $wrap.append($reset);
+    })();
 </script>
 
 

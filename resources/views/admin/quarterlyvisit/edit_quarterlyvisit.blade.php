@@ -70,6 +70,17 @@
                                 </div>
                             </div>
                             <div class="row mb-3">
+                                <label class="col-sm-2 col-form-label">Phase</label>
+                                <div class="col-sm-10">
+                                    <select class="form-select" required name="phase">
+                                        @foreach(['Phase 1', 'Phase 2', 'Phase 3', 'Phase 3 IOT'] as $ph)
+                                            <option value="{{ $ph }}" {{ ($visits->phase ?? 'Phase 1') == $ph ? 'selected' : '' }}>{{ $ph }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
                                 <label for="phase_id" class="col-sm-2 col-form-label">Quarter</label>
                                 <div class="col-sm-10">
                                     <select class="select2 form-select" required name="phase_id" id="phase_id" data-placeholder="Select Quarter">
