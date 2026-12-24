@@ -169,27 +169,13 @@
         qvTable.columns().every(function (idx) {
             var column = this;
             var title = $(column.header()).text().trim();
-            if (idx === 0 || title === 'Action' || title === '' || title === 'Schedule Dates') return;
+            if (idx === 0 || title === 'Action' || title === '' || title === 'Schedule Dates' || title === 'Created At') return;
             // Region filter: SuperAdmin + Corporate Office; Sites filter: SuperAdmin + Corporate Office + Regional Manager
             if (title === 'Region' && !showRegionFilter) return;
             if (title === 'Sites' && !showSiteFilter) return;
 
             var $col = $('<div class="col-md-2 col-sm-4"></div>');
             $col.append('<label class="form-label mb-1 small">' + title + '</label>');
-
-            // Created At: date picker (table shows d-m-Y H:i:s)
-            if (title === 'Created At') {
-                var $date = $('<input type="date" class="form-control form-control-sm">');
-                $date.on('change', function () {
-                    var v = $(this).val(); // Y-m-d
-                    if (!v) { column.search('').draw(); return; }
-                    var p = v.split('-');
-                    column.search('^' + p[2] + '-' + p[1] + '-' + p[0], true, false).draw();
-                });
-                $col.append($date);
-                $wrap.append($col);
-                return;
-            }
 
             var $sel = $('<select class="form-select form-select-sm"><option value="">All</option></select>');
 
