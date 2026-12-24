@@ -46,7 +46,6 @@
                                     <th>Phase</th>
                                     <th>Visit Quarter</th>
                                     <th>Status</th>
-                                    <th>Created At</th>
                                     @if(Auth::user()->can('quarterlyVisit.edit') or Auth::user()->can('quarterlyVisit.delete') or Auth::user()->can('quarterlyVisit.detail') or Auth::user()->can('quarterlyVisit.closed'))
                                         <th>Action</th>
                                     @endif
@@ -76,7 +75,6 @@
                                             @endif
                                         </td>
 
-                                        <td>{{ $item->created_at->format('d-m-Y H:i:s') }}</td>
                                         @if(Auth::user()->can('quarterlyVisit.edit') or Auth::user()->can('quarterlyVisit.delete') or Auth::user()->can('quarterlyVisit.detail'))
                                             <td>
                                                 @if(Auth::user()->can('quarterlyVisit.edit'))
@@ -169,7 +167,7 @@
         qvTable.columns().every(function (idx) {
             var column = this;
             var title = $(column.header()).text().trim();
-            if (idx === 0 || title === 'Action' || title === '' || title === 'Schedule Dates' || title === 'Created At') return;
+            if (idx === 0 || title === 'Action' || title === '' || title === 'Schedule Dates') return;
             // Region filter: SuperAdmin + Corporate Office; Sites filter: SuperAdmin + Corporate Office + Regional Manager
             if (title === 'Region' && !showRegionFilter) return;
             if (title === 'Sites' && !showSiteFilter) return;
