@@ -45,7 +45,6 @@
                                     <th>Schedule Dates</th>
                                     <th>Phase</th>
                                     <th>Visit Quarter</th>
-                                    <th>Visit Date</th>
                                     <th>Status</th>
                                     <th>Created At</th>
                                     @if(Auth::user()->can('quarterlyVisit.edit') or Auth::user()->can('quarterlyVisit.delete') or Auth::user()->can('quarterlyVisit.detail') or Auth::user()->can('quarterlyVisit.closed'))
@@ -69,7 +68,6 @@
 
                                         <td>{{ $item->phase ?? 'Phase 1' }}</td>
                                         <td>Quarter {{ $item->phase_id }}</td>
-                                        <td>{{ !empty($item->visit_date) ? $item->visit_date : 'N/A' }}</td>
                                         <td>
                                             @if(!empty($item->visit_date) || !empty($item->certificate_image))
                                                 <span class="badge bg-success">Updated</span>
@@ -169,27 +167,46 @@
         qvTable.columns().every(function (idx) {
             var column = this;
             var title = $(column.header()).text().trim();
-            if (idx === 0 || title === 'Action' || title === '') return;
+            if (idx === 0 || title === 'Action' || title === '' || title === 'Schedule Dates') return;
 
             var $col = $('<div class="col-md-2 col-sm-4"></div>');
             $col.append('<label class="form-label mb-1 small">' + title + '</label>');
+
+            // Created At: date picker (table shows d-m-Y H:i:s)
+            if (title === 'Created At') {
+                var $date = $('<input type="date" class="form-control form-control-sm">');
+                $date.on('change', function () {
+                    var v = $(this).val(); // Y-m-d
+                    if (!v) { column.search('').draw(); return; }
+                    var p = v.split('-');
+                    column.search('^' + p[2] + '-' + p[1] + '-' + p[0], true, false).draw();
+                });
+                $col.append($date);
+                $wrap.append($col);
+                return;
+            }
+
             var $sel = $('<select class="form-select form-select-sm"><option value="">All</option></select>');
 
             var vals = [];
-            column.nodes().each(function (cell) {
-                var v = $(cell).text().trim();
-                if (title === 'Created At') v = v.split(' ')[0];
-                if (v && vals.indexOf(v) === -1) vals.push(v);
-            });
+            if (title === 'Visit Quarter') {
+                // Same list as the Add/Edit pages
+                for (var q = 1; q <= 20; q++) vals.push('Quarter ' + q);
+            } else if (title === 'Phase') {
+                vals = ['Phase 1', 'Phase 2', 'Phase 3', 'Phase 3 IOT'];
+            } else {
+                column.nodes().each(function (cell) {
+                    var v = $(cell).text().trim();
+                    if (v && vals.indexOf(v) === -1) vals.push(v);
+                });
+            }
             vals.sort(function (a, b) { return a.localeCompare(b, undefined, { numeric: true }); });
             vals.forEach(function (v) { $sel.append($('<option>').val(v).text(v)); });
 
             $sel.on('change', function () {
                 var v = $(this).val();
                 if (!v) { column.search('').draw(); return; }
-                var esc = $.fn.dataTable.util.escapeRegex(v);
-                var rx = (title === 'Created At') ? '^' + esc : '^' + esc + '$';
-                column.search(rx, true, false).draw();
+                column.search('^' + $.fn.dataTable.util.escapeRegex(v) + '$', true, false).draw();
             });
 
             $col.append($sel);
@@ -198,7 +215,7 @@
 
         var $reset = $('<div class="col-md-2 col-sm-4 d-flex align-items-end"><button type="button" class="btn btn-secondary btn-sm">Reset Filters</button></div>');
         $reset.find('button').on('click', function () {
-            $wrap.find('select').val('');
+            $wrap.find('select, input').val('');
             qvTable.columns().search('').draw();
         });
         $wrap.append($reset);
