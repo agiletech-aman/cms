@@ -66,13 +66,15 @@ class QuarterlyVisitController extends Controller
 
     public function StoreQuarterlyVisit(Request $request)
     {
+        $phase = $request->phase ?: 'Phase 1';
         $exists = QuarterlyVisit::where('phase_id', $request->phase_id)
+            ->where('phase', $phase)
             ->where('user_id', $request->user_id)
             ->exists();
 
         if ($exists) {
             $notification = array(
-                'message' => 'Quarter ' . $request->phase_id . ' already exists for this user',
+                'message' => $phase . ' - Quarter ' . $request->phase_id . ' already exists for this user',
                 'alert-type' => 'error'
             );
             return redirect()->back()->with($notification);
@@ -91,6 +93,7 @@ class QuarterlyVisitController extends Controller
             'start_date' => $request->start_date,
             'end_date' => $request->end_date,
             'phase_id' => $request->phase_id,
+            'phase' => $phase,
             'created_at' => Carbon::now(),
         ]);
 
@@ -120,6 +123,7 @@ class QuarterlyVisitController extends Controller
             'start_date' => $request->start_date,
             'end_date' => $request->end_date,
             'phase_id' => $request->phase_id,
+            'phase' => $request->phase ?: 'Phase 1',
         ]);
 
         $notification = array(

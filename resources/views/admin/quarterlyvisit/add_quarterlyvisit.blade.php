@@ -103,6 +103,17 @@
                                     </div>
 
                                     <div class="row mb-3">
+                                        <label class="col-sm-2 col-form-label">Phase</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-select" required name="phase">
+                                                @foreach(['Phase 1', 'Phase 2', 'Phase 3', 'Phase 3 IOT'] as $ph)
+                                                    <option value="{{ $ph }}">{{ $ph }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
                                         <label for="phase_id" class="col-sm-2 col-form-label">Quarter</label>
                                         <div class="col-sm-10">
                                             <select class="select2 form-select" required name="phase_id"
@@ -151,6 +162,17 @@
                                                 <input type="text" class="form-control" name="end_date"
                                                     placeholder="End Date" id="co_end_date" />
                                             </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <label class="col-sm-2 col-form-label">Phase</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-select" required name="phase">
+                                                @foreach(['Phase 1', 'Phase 2', 'Phase 3', 'Phase 3 IOT'] as $ph)
+                                                    <option value="{{ $ph }}">{{ $ph }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     </div>
 
@@ -213,6 +235,17 @@
                                                 <input type="text" class="form-control" name="end_date"
                                                     placeholder="End Date" id="wh_end_date" />
                                             </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <label class="col-sm-2 col-form-label">Phase</label>
+                                        <div class="col-sm-10">
+                                            <select class="form-select" required name="phase">
+                                                @foreach(['Phase 1', 'Phase 2', 'Phase 3', 'Phase 3 IOT'] as $ph)
+                                                    <option value="{{ $ph }}">{{ $ph }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                     </div>
 
